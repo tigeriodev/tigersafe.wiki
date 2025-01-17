@@ -14,14 +14,17 @@ Before installing TigerSafe, the following dependencies must be installed:
    You can download JDK 17 from:
     - Adoptium: https://adoptium.net/temurin/releases/?version=17&os=any&package=jdk
     - Oracle: https://www.oracle.com/java/technologies/downloads/#java17
-   
+   <br>
+
    After executing the downloaded installer, or just extracting and putting the JDK directory in a proper location, the `JAVA_HOME` and `Path` environment variables of the **System (not the current OS user)** must be set to point to it.
     - `JAVA_HOME` must be set to the JDK root directory path
     - `Path` must contain the JDK "bin" directory path (preferably at the beginning)
+   <br>
    
    For example, in Windows, for JDK 17.0.13+11 downloaded from Adoptium, installed in `C:\Program Files\Eclipse Adoptium`:
     - `JAVA_HOME` must be set to `C:\Program Files\Eclipse Adoptium\jdk-17.0.13+11`
     - `Path` must contain `C:\Program Files\Eclipse Adoptium\jdk-17.0.13+11\bin` (preferably at the beginning)
+   <br>
    
    Environment variables can be configured in your OS settings.\
    For example, in Windows 10, they can be modified by following these steps:
@@ -30,6 +33,7 @@ Before installing TigerSafe, the following dependencies must be installed:
     - In the second section `System Variables`, find or add `JAVA_HOME` and `Path`
     - Edit them as explained before
     - Do not forget to save before closing all previously opened windows
+   <br>
    
    You can check that the JDK is correctly installed by opening a Terminal (in Windows, search for "cmd" and select `Command Prompt`) and executing `java -version` command.\
    It should print something like:
