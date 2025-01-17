@@ -127,9 +127,9 @@ For example: `Copy-Item "C:\Users\TigerSafeUser\.tigersafe\safe1.dat" "D:\MyExte
 
 You can also do other operations, like:
  - `Get-ChildItem "<path to a directory>"` to list all the files (not only your safe files) and directories in the specified Windows directory.\
-   For example, `"Get-ChildItem "C:\Users\TigerSafeUser\.tigersafe"` will list you all the files and directories in the default `.tigersafe` directory of the default Windows user of the installation of TigerSafe for Windows (you could have created your safe files in another directory, and therefore would not see them directly with this exact command).
+   For example, `Get-ChildItem "C:\Users\TigerSafeUser\.tigersafe"` will list you all the files and directories in the default `.tigersafe` directory of the default Windows user of the installation of TigerSafe for Windows (you could have created your safe files in another directory, and therefore would not see them directly with this exact command).
  - `Rename-Item "<path to a file>" "<new name of the file>"` to rename a file.
- - `Remove-Item "<path to a file>"` to delete any file, including a safe file (be careful, you can lose your stored data).
+ - `Remove-Item "<path to a file>"` to delete any file, including a safe file (be careful, if you delete a safe file, you will lose its stored data (except if you previously copied it and pasted it at another location)).
 
 ### Tooltips
 
@@ -165,7 +165,7 @@ You can open the `Config` tab of the currently open safe with `KeyboardShortcut.
 Filter fields are used to define password entries that must be displayed in the list on the left of the interface.\
 A filter field defines a **substring** (a sequence of characters) that the corresponding field of password entries should **contain** to make them displayed.\
 They are combined like a **logical AND**.\
-For example, if you type "abc" for `Name` filter field, and "def" for `Site` filter field, you will see all your stored password entries that have their `Name` field value containing "abc", and have their `Site` field value containing "def".
+For example, if you type "abc" for `Name` filter field, and "def" for `Site` filter field, you will see all your stored password entries that both have their `Name` field value containing "abc", and their `Site` field value containing "def".
 
 ### Several password entries for same account
 
@@ -182,7 +182,7 @@ For convenience, you could place all your safe files in the same directory, and 
 
 ### Password generation
 
-When generating a new password with the `Generate random password` button in the Password generation popup opened by clicking the button with a dice icon next to the password field of a password entry, the generation settings (characters and length contraints) are automatically saved in the global config file, which means that they should be available in the future, even after restarting TigerSafe (except if someone or something modifies the global config file).
+When generating a new password with the `Generate random password` button in the Password generation popup opened by clicking the button with a dice icon next to the password field of a password entry, the generation settings (characters and length constraints) are automatically saved in the global config file, which means that they should be available in the future, even after restarting TigerSafe (except if someone or something modifies the global config file).
 
 ### Clipboard is cleared after closing TigerSafe
 
