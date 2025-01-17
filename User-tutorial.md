@@ -4,7 +4,13 @@ This tutorial provides steps to learn how to use TigerSafe, but also tips and tr
 
 ## Getting started
 
-Firstly, you can **change the language of displayed texts** by clicking the `Config` button in the first interface of TigerSafe. In the opened global config interface, you can change the `language` parameter, then save and close the global config.
+Firstly, you can **change the language of displayed texts** by clicking the `Config` button in the first interface of TigerSafe.
+
+![safe-selection-ui-config-btn](https://github.com/user-attachments/assets/2bfa29d2-df6f-46ce-b693-09c140d6d879)
+
+In the opened global config interface, you can change the `language` parameter, then save and close the global config.
+
+![global-config-lang](https://github.com/user-attachments/assets/723812a7-f3a5-4849-b368-94e72058085d)
 
 In the first interface of TigerSafe, you can create a new safe file by clicking the `Create new safe` button. A new interface appears, where you must specify the directory in which you want to create the safe file, the name of that safe file, and a strong password.
 
@@ -16,7 +22,12 @@ The directory and file name defined in this interface are just used for the crea
 The defined password must be remembered, there is no way to restore the safe file contents if you forget it. It can be modified later in the TigerSafe interface (in the `Config` tab).
 
 After creating the safe file, the first interface of TigerSafe should be automatically opened with the safe file path already filled. You just have to type again the previous password and press `Enter` key to open the safe you just created (if you forgot the password, then you can just delete the safe file you created previously (like you would do for any normal file), and recreate a new safe file following previous instructions).\
-If you correctly typed the password, the safe contents interface should appear, with the `Passwords` tab selected. The safe is currently empty, to **add a new password entry** just click the `Add` button at the bottom left of the interface.\
+If you correctly typed the password, the safe contents interface should appear, with the `Passwords` tab selected.\
+Example of this interface when it will be filled:
+
+![safe-contents-example](https://github.com/user-attachments/assets/1d4e86cf-0ec2-4c9f-99ef-3d5e1896aa5e)
+
+Your safe is currently empty, to **add a new password entry** just click the `Add` button at the bottom left of the interface.\
 The interface shows you the fields of the password entry you are about to create. The `Name` and `Password` fields are highlighted in red because they are currently invalid because a password entry must have an unique non empty name, and a non empty password (the fields also have a maximum length, defined in function of the type of characters you put, which should never be reached for any normal use of the software).\
 You can fill the `Name` and `Password` fields with anything you want. You can show the password value (hidden by default) with the `Show` button (eye icon).\
 You can **generate a random password** with the button with a dice icon. A popup appears, allowing you to define the characters and the length of the password to generate.
@@ -67,7 +78,7 @@ The safe file is modified only when TigerSafe could successfully check that it i
 You can open back the `Passwords` tab by clicking its button at the top of the interface.\
 You can select your unique password entry (that you created just before) by clicking it in the list on the left of the interface.\
 If you want to **modify this password entry**, you first need to enable the `Edit mode` with the checkbox at the bottom of the password entry data. When the `Edit mode` is enabled, the fields can be modified, otherwise they are only readable.\
-You can for example modify the name, then click again the `Show changes` button at the bottom of the interface. The review section shows you that you that the `Name` field was modified, and gives you the possibility to revert this modification with the rollback button (arrow icon) at the end of the line of the `Name` field. If you click this button (and if you only modified the `Name` of the password entry), the password entry disappears from the review section, because there is no longer any unsaved change in the stored data of the safe.
+You can for example modify the name, then click again the `Show changes` button at the bottom of the interface. The review section shows you that the `Name` field was modified, and gives you the possibility to revert this modification with the rollback button (arrow icon) at the end of the line of the `Name` field. If you click this button (and if you only modified the `Name` of the password entry), the password entry disappears from the review section, because there is no longer any unsaved change in the stored data of the safe.
 
 You can return to the `Passwords` tab and select again your unique password entry.\
 To **delete this password entry**, you can click the `Delete` button at the bottom of its data. A confirmation popup will appear, and after confirmation, you must save the changes like before to update the safe file. Otherwise this password entry will remain in your safe file, and will be available if you close and reopen your safe with TigerSafe.\
