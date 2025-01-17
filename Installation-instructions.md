@@ -97,10 +97,12 @@ When `git` is installed, you can follow these instructions to download TigerSafe
     - Type "cmd" in the Windows search bar (in the task bar, usually at the bottom of the screen), and select `Command Prompt`
     - Type `cd "<path to your previously created directory>"`, for example: `cd "C:\Users\tigeriodev\Desktop\TigerSafe"`, then press `Enter`
  - Type `git clone https://github.com/tigeriodev/tigersafe.git` (this command will download the source code), then press `Enter`
+ - Type `cd tigersafe`, then press `Enter`
  - Type `git fsck` (this command will check the integrity (but not the digital signatures) of the downloaded source code), then press `Enter`
    It should print something similar to:
    ```
    Checking object directories: 100% (256/256), done.
+   Checking objects: 100% (233/233), done.
    ```
    If you have any error, then the source code you downloaded is **potentially dangerous**, you should identify the issue and resolve it.
  - Optional: you can check the authenticity of the downloaded source code.
@@ -149,13 +151,13 @@ When `git` is installed, you can follow these instructions to download TigerSafe
    It should print something similar to:
    ```
    commit 8bc2f4ff160a03576dcab514ba9687f64959939d (HEAD -> main, tag: v1.0.0)
-   gpg: Signature faite le 01/16/25 17:03:28 Paris, Madrid
-   gpg:                avec la clef RSA 3A5CFE0110DD839D5FB559E09D34EDE4588F0DC5
-   gpg: Bonne signature de « tigeriodev (TigerSafe) <tigeriodev@tutamail.com> » [ultime]
-   Empreinte de clef principale : 4ED5 8B60 BA1D 1E0C 9219  0CCB 12A1 8D09 B9DB C290
-      Empreinte de la sous-clef : 3A5C FE01 10DD 839D 5FB5  59E0 9D34 EDE4 588F 0DC5
+   gpg: Signature made Thu Jan 16 17:03:28 2025
+   gpg:                using RSA key 3A5CFE0110DD839D5FB559E09D34EDE4588F0DC5
+   gpg: Good signature from "tigeriodev (TigerSafe) <tigeriodev@tutamail.com>" [ultimate]
+   Primary key fingerprint: 4ED5 8B60 BA1D 1E0C 9219  0CCB 12A1 8D09 B9DB C290
+        Subkey fingerprint: 3A5C FE01 10DD 839D 5FB5  59E0 9D34 EDE4 588F 0DC5
    ```
-   All the commits should have a "Good signature from tigeriodev (TigerSafe) <tigeriodev@tutamail.com>" "with RSA key 3A5CFE0110DD839D5FB559E09D34EDE4588F0DC5".\
+   All the commits should have a `Good signature from "tigeriodev (TigerSafe) <tigeriodev@tutamail.com>"` `using RSA key 3A5CFE0110DD839D5FB559E09D34EDE4588F0DC5`.\
    If it's not the case, the source code on your computer is **potentially dangerous**, you should identify the issue and resolve it.
 </details>
 
