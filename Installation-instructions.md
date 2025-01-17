@@ -66,6 +66,8 @@ Before installing TigerSafe, the following dependencies must be installed:
     - In the opened terminal, type "powershell.exe", then press Enter
     - Type "$PSVersionTable", then press Enter
     - It should print something like:
+   <br>
+
    ```
    Name           Value
    ----           -----
@@ -102,7 +104,7 @@ When `git` is installed, you can follow these instructions to download TigerSafe
     - Type `cd "<path to your previously created directory>"`, for example: `cd "C:\Users\tigeriodev\Desktop\TigerSafe"`, then press `Enter`
  - Type `git clone https://github.com/tigeriodev/tigersafe.git` (this command will download the source code), then press `Enter`
  - Type `cd tigersafe`, then press `Enter`
- - Type `git fsck` (this command will check the integrity (but not the digital signatures) of the downloaded source code), then press `Enter`
+ - Type `git fsck` (this command will check the integrity (but not the digital signatures) of the downloaded source code), then press `Enter`.\
    It should print something similar to:
    ```
    Checking object directories: 100% (256/256), done.
@@ -136,7 +138,7 @@ When `git` is installed, you can follow these instructions to download TigerSafe
     - archive.ph:
       - https://archive.ph/HRwh7
       - https://archive.ph/roIjW
-    - timestamps of the hash of the signed (with gpg) commits (in the `authenticity/timestamps` directory of the project) of the author by several independent authorities (theses hashes and the datetime of timestamp should match with the commits data that you can see with `git log` command).
+    - timestamps of the hash of the signed (with gpg) commits (in the `authenticity/timestamps` directory of the project) of the author by several independent authorities (these hashes and the datetime of timestamp should match with the commits data that you can see with `git log` command).
 
    All these independent sources give you the possibility to check that:
     - TigerSafe was indeed released on 16/01/2025 by tigeriodev (no other project with similar source code can be timestamped by independent authorities before this datetime)
