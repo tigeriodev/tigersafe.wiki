@@ -2,6 +2,15 @@
 
 TigerSafe is not directly provided as an executable for security reasons. It must be installed from its source code, following the instructions provided in this page.
 
+## Videos
+
+The following videos show how to install TigerSafe depending on the OS (Operating System).\
+Only one video is currently available, showing instructions for installing TigerSafe in Windows from scratch.
+
+### Windows
+
+[![Video showing how to install TigerSafe in Windows](https://github.com/user-attachments/assets/01d998fb-bfef-4447-9595-32f61daa5473)](https://www.youtube.com/watch?v=EX0UdMvTijw)
+
 ## Requirements
 
 Before installing TigerSafe, the following dependencies must be installed:
