@@ -237,3 +237,19 @@ At the end, a successful message should appear if TigerSafe has been correctly i
 You can then start using TigerSafe, following the [User tutorial](https://github.com/tigeriodev/tigersafe/wiki/User-tutorial).
 
 If you encounter a problem and don't know how to resolve it, you can ask for help here: https://github.com/tigeriodev/tigersafe/issues.
+
+## Update TigerSafe to a new version
+
+If an old version of TigerSafe is already installed on your computer and you want to install a new version, then **you should first make a backup of all your safe files** (see how to do so in the [User tutorial](https://github.com/tigeriodev/tigersafe/wiki/User-tutorial#backup)).\
+After having created a backup of all your safe files, you must **check if there is a modification of the safe data encryption mechanism** between the old version of TigerSafe you have and the new one you want to install. This information should be written in at least one of the description of the versions listed here: https://github.com/tigeriodev/tigersafe/releases \
+If there is a modification of the safe data encryption mechanism and you want to keep your data (stored passwords), you need to follow the instructions provided in the [User tutorial](https://github.com/tigeriodev/tigersafe/wiki/User-tutorial#update-tigersafe).
+
+In any case, to replace your old installation of TigerSafe with a new version, you just need to follow the same instructions that are provided in this page, in the previous `Installation` section. In other words, you need to download the source code of the new version of TigerSafe you want to install, then execute its installation script and answer the questions it will ask.\
+The installation script will ask you if TigerSafe is already installed and where, you need to answer the location of your current (old) installation of TigerSafe (if you installed TigerSafe with default settings just press `Enter` key).\
+It will then ask you if you want to uninstall TigerSafe, you need to answer yes (only if you have made a backup of your safe files as previously explained, otherwise stop the script).
+
+If you are in Windows, it will also ask you if you want to keep (or delete) the specific Windows user used by your (old) TigerSafe installation, you **should** answer yes to easily keep your old data (passwords...). If you do not keep this Windows user, then you will have to manually copy files from this user to the new Windows user of the new installation of TigerSafe.\
+The installer will later ask you if you want to use the already existing specific Windows user (that you should have kept as previously explained) for your new installation of TigerSafe, you should answer yes.
+
+At the end of the installation script, the new version of TigerSafe should be installed and replacing your old version.
+
