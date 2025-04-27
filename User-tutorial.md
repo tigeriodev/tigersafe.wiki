@@ -115,9 +115,9 @@ If the safe file is modified outside of TigerSafe, the **stored data** will prob
 If the safe file is lost, its **data is lost** (TigerSafe has no mechanism allowing to upload the safe file to a remote server, it is the responsibility of the user to decide how to backup his safe file).\
 **To avoid any data loss**, you should regularly **duplicate your safe file** and store it at least in **2 different storages** (for example, on your computer and on an USB key, an external drive, a remote (cloud) server...).
 
-#### In Windows
+#### Backup in Windows
 
-It is recommended to run PowerShell as administrator to manage the files of the special Windows user created and used by TigerSafe installation for Windows, usually named `TigerSafeUser`.\
+To easily and securely manage your safe file(s) in Windows, it is recommended to run PowerShell as administrator to manage the files of the special Windows user created and used by TigerSafe installation for Windows, usually named `TigerSafeUser`.\
 To open a Windows PowerShell terminal as administrator, you can type "powershell" in the Windows search bar (in the task bar, usually at the bottom of the screen), select `Windows PowerShell` and then click `Run as Administrator`.
 
 In the Windows PowerShell terminal, you can copy your safe files, one by one, by typing `Copy-Item "<path to your safe file>" "<path to the destination directory>"`, then pressing `Enter`.\
