@@ -32,9 +32,13 @@ The interface shows you the fields of the password entry you are about to create
 You can fill the `Name` and `Password` fields with anything you want. You can show the password value (hidden by default) with the `Show` button (eye icon).\
 You can **generate a random password** with the button with a dice icon. A popup appears, allowing you to define the characters and the length of the password to generate.
 
-![generate-random-password-popup](https://github.com/user-attachments/assets/f56078ee-2ef2-4bbb-9a6b-e3c0f22e817e)
+![generate-random-password-popup](https://github.com/user-attachments/assets/cce1d640-56c8-4852-9e97-6f2177719439)
 
-The `Custom characters` option, if ticked, allows you to define all characters that are not included by the previous ticked characters sets. The characters must be specified one after each other, without any space or comma separator.\
+The `Custom characters` option, if ticked, allows you to define all characters that are not included in the previous ticked characters sets. The characters can be specified one after each other or separated with spaces, ",", ";" or "/".\
+The arrow button allows to open the dropdown showing the previously used custom characters, allowing to quickly reuse one set of characters:
+
+![generate-password-custom-chars-dropdown](https://github.com/user-attachments/assets/763f48f0-3ad1-49f3-8a9f-99f687d9053f)
+
 The maximum and minimum length of the password to generate can be quickly defined with buttons, but can also be set manually by selecting all the digits of the current value and write the new value. You should define the maximum before the minimum, because the minimum value is automatically updated to always be lower than the maximum.\
 When the settings are correctly defined, you can press as many times as you want the `Generate random password` button. You can show the generated password with the button next to it that has an eye icon. You can even manually modify it (for example to remove a character unsupported by a certain website).\
 When you are satisfied with the generated password, you can click the `Validate password` button. The generated password will be set to the currently selected password entry.
@@ -92,22 +96,6 @@ Other operations are not explained here because they are for advanced users.
 
 ## Tips and tricks
 
-### Global config
-
-The global config can be easily modified by clicking the `Config` button in the first interface of TigerSafe, and the modifications are directly applied without needing to restart TigerSafe.\
-The global config contains settings that are applied to the whole TigerSafe software, while each safe has its own config which is accessible in the `Config` tab after opening that safe in TigerSafe.\
-Moreover, the global config can also be modified in the global config file (but it is not recommended).
-
-After having started TigerSafe once, the **global config file** should be initialized at the path defined with `-config` argument in the Java execution instruction line of TigerSafe.\
-If the global config file is modified while TigerSafe is being executed, its new contents will be used only for next launches of TigerSafe (for security reasons).\
-Please note that this file can be modified by TigerSafe during its execution to improve user experience. Therefore, you should only modify the global config file when TigerSafe is not launched.
-
-### Language of displayed texts
-
-You can change the default language used for displayed texts with the `language` parameter of the global config.\
-You can also modify some or all displayed texts by configuring the path of a file containing (some) texts in the same format as in `tigersafe-core/src/main/java/resources/languages/language_en.properties` for `customLanguageFile` parameter of the global config (special unicode characters can be written with the format `\uXXXX` as defined in https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.3). \
-Do not forget to save your changes if you change the parameters through the TigerSafe interface, or to restart TigerSafe if you modify the global config file.
-
 ### Backup
 
 There is no backup mechanism for the safe file.\
@@ -117,7 +105,29 @@ If the safe file is lost, its **data is lost** (TigerSafe has no mechanism allow
 
 #### Backup in Windows
 
-To easily and securely manage your safe file(s) in Windows, it is recommended to run PowerShell as administrator to manage the files of the special Windows user created and used by TigerSafe installation for Windows, usually named `TigerSafeUser`.\
+As a reminder, your safe file(s) in Windows are usually stored by a special Windows user created and used by TigerSafe installation for Windows, usually named `TigerSafeUser`. This special setup makes the access to these files more difficult than regular files.\
+To help you, the following instructions gives you 2 ways to easily copy/paste your safe file(s) anywhere, and therefore make regular backup of them.
+
+##### With only Windows graphical interface
+
+If you prefer Windows graphical interface, you can:
+ - open TigerSafe as normal
+ - in the first window, click the safe file field as if you wanted to select another safe file:
+
+![select-safe-file](https://github.com/user-attachments/assets/51152f50-cd09-42d7-8b20-b4682d72ab8f)
+
+ - in the open Windows file explorer, select the safe file you want to backup, then copy it (`CTRL+C`)
+ - in the left sidebar of the Windows file explorer, unfold the directories to display the destination directory where you want to paste your backup (copied safe file) (as a reminder, you probably can't open the "This PC" section, because of the processes monitoring security mechanism in TigerSafe, but it doesn't prevent you from unfolding it).
+
+![windows-explorer-example](https://github.com/user-attachments/assets/ecf8575a-dbb0-4ce1-b445-edf22bb2bc8f)
+
+ - right click the destination directory of your choice in the sidebar (without opening it) and click "Paste".
+
+Your safe file should have been copied. You can close the Windows file explorer window (without selecting any safe file), and TigerSafe window too.
+
+##### With PowerShell
+
+Another option to backup your safe file(s) is to run PowerShell as administrator.
 To open a Windows PowerShell terminal as administrator, you can type "powershell" in the Windows search bar (in the task bar, usually at the bottom of the screen), select `Windows PowerShell` and then click `Run as Administrator`.
 
 In the Windows PowerShell terminal, you can copy your safe files, one by one, by typing `Copy-Item "<path to your safe file>" "<path to the destination directory>"`, then pressing `Enter`.\
@@ -131,9 +141,76 @@ You can also do other operations, like:
  - `Rename-Item "<path to a file>" "<new name of the file>"` to rename a file.
  - `Remove-Item "<path to a file>"` to delete any file, including a safe file (be careful, if you delete a safe file, you will lose its stored data (except if you previously copied it and pasted it at another location)).
 
+### Close safe button
+
+Before closing TigerSafe window, it is advised to click the "Close the safe" button in the top left corner:
+
+![close-safe](https://github.com/user-attachments/assets/f22de749-44f3-450f-84bf-5e7a7c743577)
+
+This allows TigerSafe to check that you do not have any unsaved modification in your safe (otherwise a popup is shown, inviting you to process those unsaved modifications), and gives more time to TigerSafe to properly clear the sensitive data (in program memory).
+
 ### Tooltips
 
 Most fields can be hovered (putting your mouse on them without moving it for some seconds) to display a description of their role. You can also type something and if this typed content is invalid, a red explanation will be shown.
+
+### Global config
+
+The global config can be easily modified by clicking the `Config` button in the first interface of TigerSafe, and the modifications are directly applied without needing to restart TigerSafe.\
+The global config contains settings that are applied to the whole TigerSafe software, while each safe has its own config which is accessible in the `Config` tab after opening that safe in TigerSafe.\
+Moreover, the global config can also be modified in the global config file (but it is not recommended).
+
+After having started TigerSafe once, the **global config file** should be initialized at the path defined with `-config` argument in the Java execution instruction line of TigerSafe.\
+If the global config file is modified while TigerSafe is being executed, its new contents will be used only for next launches of TigerSafe (for security reasons).\
+Please note that this file can be modified by TigerSafe during its execution to improve user experience. Therefore, you should only modify the global config file when TigerSafe is not launched.
+
+#### Invalid global config
+
+When the global config file has an invalid value for a property, an helper message is displayed when launching TigerSafe, similar to:
+
+![invalid-global-config-helper](https://github.com/user-attachments/assets/b519845c-882b-4956-8fc0-14790fe84450)
+
+This can typically happen when updating TigerSafe and using the old global config file (specific to that previous TigerSafe version).\
+This helper invites you to select an action to fix your global config file.\
+To execute an option, you can just click the terminal window that displays this message to focus it, then type the option with your keyboard, then press `Enter` to validate.\
+When all your global config properties are valid, TigerSafe will launch as normal.
+
+### Language of displayed texts
+
+You can change the default language used for displayed texts with the `language` parameter of the global config.\
+You can also modify some or all displayed texts by configuring the path of a file containing (some) texts in the same format as in `tigersafe-core/src/main/java/resources/languages/language_en.properties` for `customLanguageFile` parameter of the global config (special unicode characters can be written with the format `\uXXXX` as defined in https://docs.oracle.com/javase/specs/jls/se17/html/jls-3.html#jls-3.3). \
+Do not forget to save your changes if you change the parameters through the TigerSafe interface, or to restart TigerSafe if you modify the global config file.
+
+### Password generation
+
+You can open the password generation popup with the button with a dice icon next to the password field of a password entry. This popup appears:
+
+![generate-random-password-popup](https://github.com/user-attachments/assets/cce1d640-56c8-4852-9e97-6f2177719439)
+
+Only ticked characters sets will be used to generate the password.\
+The `Custom characters` option, if ticked, allows you to define all characters that are not included in the previous ticked characters sets. These custom characters can be specified one after each other or separated with spaces, ",", ";" or "/".\
+The arrow button allows to open the dropdown showing the previously used custom characters, allowing to quickly reuse one set of characters:
+
+![generate-password-custom-chars-dropdown](https://github.com/user-attachments/assets/763f48f0-3ad1-49f3-8a9f-99f687d9053f)
+
+The trash icon allows to delete a specific characters set from the saved custom characters (from the dropdown, for next uses of the password generation popup). But please note that in order to avoid mistakes, the deletion is only applied if the `Validate password` button is clicked (otherwise, the ("deleted") characters sets will be displayed again when reopening the password generation popup).\
+This means that if you clicked by mistake on a trash icon, you can just close and reopen the password generation popup to get the "deleted" custom characters back.
+
+The maximum and minimum length of the password to generate are prefilled with the same value as the last validated generated password, and can be quickly modified with buttons, but can also be set manually by selecting all the digits of the current value and write the new value. You should define the maximum before the minimum, because the minimum value is automatically updated to always be lower than the maximum.
+
+The statistics section displays some information relative to the passwords that can be generated with the settings you configured. Its data is just an estimation, and is not guaranteed to be accurate.\
+The "attempts per seconds" means the number of different possible passwords that can be tested in 1 second, which for an usual CPU is 10^9. The "E" means "multiplied by 10 power", for example "3.4E9" means `3.4 x 10^9`.\
+As a reminder, an attacker could use several CPUs in parallel, and/or quicker CPUs, that's why the field can be manually modified to adjust the estimation as you want.
+
+The `Generate random password` button can be clicked as many times as wanted.\
+The generated password can be shown with the eye button next to it, or copied with the following button or the `KeyboardShortcut.copyPassword` configured keyboard shortcut (the same shortcut used to copy the password of the selected password entry). You can even manually modify it (for example to remove a character unsupported by a certain website).\
+When you are satisfied with the generated password, you can click the `Validate password` button, which has the following effect:
+ - the generated password will be set to the currently selected password entry
+ - if the `Custom characters` option is ticked and you wrote a new set of characters, this set will be saved as a new option in the dropdown for future use of the password generation popup
+ - the maximum and minimum length constraints are saved for future use of the password generation popup
+
+### Clipboard is cleared after closing TigerSafe
+
+If you copy to clipboard a password from TigerSafe interface, your clipboard should be automatically cleared when TigerSafe will be closed (for security reasons). Therefore, if you want to copy/paste a password, you must keep TigerSafe open until you paste it.
 
 ### Keyboard shortcuts
 
@@ -179,14 +256,6 @@ But you could also store this "recovery secret key" in the password field of **a
 You can create and use as many safe files as you want.\
 For example, you could create one safe file for your personal life, and another for your professional life. They could have the exact same password, or a small variant between them, or completly different passwords.\
 For convenience, you could place all your safe files in the same directory, and select them through the first interface of TigerSafe by clicking the first field (`Safe file`), which opens the directory of the last opened safe file (and therefore in one click, would show you all your safe files).
-
-### Password generation
-
-When generating a new password with the `Generate random password` button in the Password generation popup opened by clicking the button with a dice icon next to the password field of a password entry, the generation settings (characters and length constraints) are automatically saved in the global config file, which means that they should be available in the future, even after restarting TigerSafe (except if someone or something modifies the global config file).
-
-### Clipboard is cleared after closing TigerSafe
-
-If you copy to clipboard a password from TigerSafe interface, your clipboard should be automatically cleared when TigerSafe will be closed (for security reasons). Therefore, if you want to copy/paste a password, you must keep TigerSafe open until you paste it.
 
 ### Ciphers
 
